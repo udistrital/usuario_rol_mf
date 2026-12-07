@@ -338,7 +338,7 @@ export class UsuariosComponent implements OnInit {
       .then((result) => {
         if (result.isConfirmed) {
           this.historico_service
-            .delete('periodos-rol-usuarios/', id_periodo)
+            .delete('periodos-rol-usuarios', id_periodo)
             .subscribe({
               next: (data: any) => {
                 this.IniciarPaginacion();

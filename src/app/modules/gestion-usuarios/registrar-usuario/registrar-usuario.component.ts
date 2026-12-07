@@ -134,7 +134,7 @@ export class RegistrarUsuarioComponent {
     nombreRol: string,
     email: string
   ) {
-    this.historico_service.get(`usuarios/${documento}/periodos`).subscribe({
+    this.historico_service.get(`usuarios/periodos/${documento}`).subscribe({
       next: (response: any) => {
         const periodos = response?.Data || [];
 
@@ -171,7 +171,7 @@ export class RegistrarUsuarioComponent {
     nombreRol: string,
     email: string
   ) {
-    this.historico_service.post('usuarios/', usuario).subscribe({
+    this.historico_service.post('usuarios', usuario).subscribe({
       next: (response: any) => {
         this.crearPeriodoRol(
           response.Data.Id,
@@ -202,7 +202,7 @@ export class RegistrarUsuarioComponent {
       UsuarioId: { Id: usuarioId },
     };
 
-    this.historico_service.post('periodos-rol-usuarios/', periodo).subscribe({
+    this.historico_service.post('periodos-rol-usuarios', periodo).subscribe({
       next: () => {
         this.asignarRol(nombreRol, email);
       },
